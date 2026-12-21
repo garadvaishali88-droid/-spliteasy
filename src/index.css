@@ -1,0 +1,51 @@
+
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #29243d;
+  background: #f7f5ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f7f5ff;
+  color: #29243d;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+select {
+  color: #29243d;
+}
+
+::selection {
+  background: #ded3ff;
+  color: #4d32a5;
+}

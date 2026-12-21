@@ -1,0 +1,413 @@
+
+
+.app {
+  min-height: 100vh;
+  background: #f7f5ff;
+}
+
+.navbar {
+  background: #6c4bd3;
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.navbar h1 span {
+  color: #e5d9ff;
+}
+
+.navbar p {
+  font-size: 14px;
+}
+
+.container {
+  max-width: 1050px;
+  width: 92%;
+  margin: 40px auto;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.welcome p,
+.section-heading p {
+  color: #77718b;
+  font-size: 14px;
+}
+
+/* Common Cards */
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 20px rgba(65, 45, 120, 0.07);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 10px;
+}
+
+.section-heading h2 {
+  margin-bottom: 8px;
+}
+
+.count {
+  background: #eee8ff;
+  color: #6c4bd3;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Friends Section */
+
+.friend-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.friend-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ddd7eb;
+  border-radius: 8px;
+  outline: none;
+}
+
+.friend-form input:focus {
+  border-color: #6c4bd3;
+}
+
+.friend-form button {
+  background: #6c4bd3;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+
+.friend-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.friend-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: #faf9ff;
+  border: 1px solid #eeeaf8;
+  border-radius: 10px;
+}
+
+.friend-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: #e9e0ff;
+  color: #6c4bd3;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.friend-item span {
+  flex: 1;
+  font-weight: 600;
+}
+
+.remove-btn {
+  background: transparent;
+  color: #e05252;
+  font-size: 23px;
+}
+
+/* Expense Form */
+
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #40375a;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd7eb;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #6c4bd3;
+}
+
+.expense-btn {
+  background: #6c4bd3;
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.expense-btn:hover,
+.friend-form button:hover {
+  background: #5637b7;
+}
+
+/* Expense List */
+
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: #faf9ff;
+  border: 1px solid #eeeaf8;
+  border-radius: 10px;
+}
+
+.expense-info {
+  flex: 1;
+}
+
+.expense-info h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.expense-info p {
+  color: #77718b;
+  font-size: 13px;
+}
+
+.expense-item strong {
+  color: #6c4bd3;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  background: #ffe9e9;
+  color: #d33b3b;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.empty-message {
+  color: #88819a;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 14px;
+}
+
+/* Total Expenses */
+
+.total-card {
+  background: #6c4bd3;
+  color: white;
+}
+
+.total-card h2 {
+  margin-bottom: 8px;
+}
+
+.total-card h1 {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.total-card p {
+  color: #eee5ff;
+  font-size: 14px;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #88819a;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px 5%;
+  }
+
+  .container {
+    width: 92%;
+    margin: 25px auto;
+  }
+
+  .welcome h2 {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .friend-form {
+    flex-direction: column;
+  }
+
+  .friend-form button {
+    padding: 13px;
+  }
+
+  .friend-list {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .expense-item {
+    flex-wrap: wrap;
+  }
+
+  .expense-info {
+    min-width: 60%;
+  }
+
+  .expense-item strong {
+    margin-right: auto;
+  }
+}
+
+/* Balance Summary */
+
+.balance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.balance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #faf9ff;
+  border: 1px solid #eeeaf8;
+  border-radius: 10px;
+}
+
+.balance-item h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.balance-item p {
+  color: #77718b;
+  font-size: 13px;
+}
+
+.balance-details {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.get-money {
+  color: #16864a;
+}
+
+.owe-money {
+  color: #dc4848;
+}
+
+.settled {
+  color: #16864a;
+}
+
+.settlement-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeaf8;
+}
+
+.settlement-section h3 {
+  margin-bottom: 15px;
+  color: #40375a;
+}
+
+.settlement-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+  background: #f4f0ff;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.settlement-item .arrow {
+  color: #6c4bd3;
+  font-weight: bold;
+}
+
+.settlement-item strong {
+  color: #6c4bd3;
+  white-space: nowrap;
+}
