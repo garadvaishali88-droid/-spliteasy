@@ -3,108 +3,186 @@ import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
-  const [friends, setFriends] = useState(() => {
-  const savedFriends = localStorage.getItem('splitEasyFriends')
-
-  return savedFriends
-    ? JSON.parse(savedFriends)
-    : ['Rasika', 'Aman', 'Riya']
-})
+  const [friends, setFriends] = useState([]);
   const [newFriend, setNewFriend] = useState('')
 
-  const [expenses, setExpenses] = useState(() => {
-  const savedExpenses = localStorage.getItem('splitEasyExpenses')
-  return savedExpenses
-    ? JSON.parse(savedExpenses)
-    : []
-})
+  const [expenses, setExpenses] = useState([]);
   const [description, setDescription] = useState('')
   const [amount, setAmount] = useState('')
-  const [paidBy, setPaidBy] = useState('Rasika')
-
+  const [paidBy, setPaidBy] = useState('');
  
-useEffect(() => {
-  localStorage.setItem(
-    'splitEasyFriends',
-    JSON.stringify(friends)
-  )
-}, [friends])
+  useEffect(() => {
+  const loadData = async () => {
+    try {
+      const peopleResponse = await fetch('http://localhost:5000/api/people');
+      const expensesResponse = await fetch('http://localhost:5000/api/expenses');
 
-useEffect(() => {
-  localStorage.setItem(
-    'splitEasyExpenses',
-    JSON.stringify(expenses)
-  )
-}, [expenses])
+      const peopleData = await peopleResponse.json();
+      const expensesData = await expensesResponse.json();
+
+      setFriends(peopleData.map(person => person.name));
+
+      setExpenses(expensesData.map(expense => ({
+        ...expense,
+        id: expense._id
+      })));
+
+      if (peopleData.length > 0) {
+        setPaidBy(peopleData[0].name);
+      }
+    } catch (error) {
+      console.error('Loading Error:', error);
+      alert('Unable to load data from backend!');
+    }
+  };
+
+  loadData();
+}, []);
+ 
+
 
   // Add Friend
-  const addFriend = (e) => {
-    e.preventDefault()
-    const name = newFriend.trim()
+  const addFriend = async (e) => {
+  e.preventDefault();
 
-    if (!name) return
-    if (friends.length >= 6) {
-      alert('Maximum 6 friends allowed!')
-      return
-    }
-    if (friends.some(friend => friend.toLowerCase() === name.toLowerCase())) {
-      alert('Friend already exists!')
-      return
-    }
+  const name = newFriend.trim();
 
-    setFriends([...friends, name])
-    setNewFriend('')
+  if (!name) return;
+
+  if (friends.length >= 6) {
+    alert('Maximum 6 friends allowed!');
+    return;
   }
+
+  if (friends.some(friend => friend.toLowerCase() === name.toLowerCase())) {
+    alert('Friend already exists!');
+    return;
+  }
+
+  try {
+    const response = await fetch('http://localhost:5000/api/people', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ name })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Unable to add friend');
+    }
+
+    setFriends([...friends, data.name]);
+    setNewFriend('');
+  } catch (error) {
+    alert(error.message);
+  }
+};
 
   // Remove Friend
-  const removeFriend = (name) => {
-    if (friends.length <= 2) {
-      alert('At least 2 friends are required!')
-      return
+  const removeFriend = async (name) => {
+  if (friends.length <= 2) {
+    alert('At least 2 friends are required!');
+    return;
+  }
+
+  if (expenses.some(expense => expense.paidBy === name)) {
+    alert('This friend has recorded expenses. Delete those expenses first.');
+    return;
+  }
+
+  try {
+    const peopleResponse = await fetch('http://localhost:5000/api/people');
+    const people = await peopleResponse.json();
+
+    const person = people.find(p => p.name === name);
+
+    if (!person) {
+      throw new Error('Friend not found!');
     }
 
-    if (expenses.some(expense => expense.paidBy === name)) {
-      alert('This friend has recorded expenses. Delete those expenses first.')
-      return
+    const response = await fetch(`http://localhost:5000/api/people/${person._id}`, {
+      method: 'DELETE'
+    });
+
+    if (!response.ok) {
+      throw new Error('Unable to remove friend');
     }
 
-    setFriends(friends.filter(friend => friend !== name))
+    setFriends(friends.filter(friend => friend !== name));
+
     if (paidBy === name) {
-      setPaidBy(friends.find(friend => friend !== name))
+      setPaidBy(friends.find(friend => friend !== name));
     }
+  } catch (error) {
+    alert(error.message);
   }
-
+};
   // Add Expense
-  const addExpense = (e) => {
-    e.preventDefault()
+ const addExpense = async (e) => {
+  e.preventDefault();
 
-    if (!description.trim()) {
-      alert('Please enter expense description!')
-      return
-    }
-
-    if (!amount || Number(amount) <= 0 || !Number.isFinite(Number(amount))) {
-      alert('Please enter a valid amount!')
-      return
-    }
-
-    const newExpense = {
-      id: Date.now(),
-      description: description.trim(),
-      amount: Number(amount),
-      paidBy: paidBy
-    }
-
-    setExpenses([...expenses, newExpense])
-    setDescription('')
-    setAmount('')
+  if (!description.trim()) {
+    alert('Please enter expense description!');
+    return;
   }
+
+  if (!amount || Number(amount) <= 0 || !Number.isFinite(Number(amount))) {
+    alert('Please enter a valid amount!');
+    return;
+  }
+
+  try {
+    const response = await fetch('http://localhost:5000/api/expenses', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        description: description.trim(),
+        amount: Number(amount),
+        paidBy
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Unable to add expense');
+    }
+
+    setExpenses([{
+      ...data,
+      id: data._id
+    }, ...expenses]);
+
+    setDescription('');
+    setAmount('');
+  } catch (error) {
+    alert(error.message);
+  }
+};
 
   // Delete Expense
-  const deleteExpense = (id) => {
-    setExpenses(expenses.filter(expense => expense.id !== id))
-  }
+ const deleteExpense = async (id) => {
+  try {
+    const response = await fetch(`http://localhost:5000/api/expenses/${id}`, {
+      method: 'DELETE'
+    });
 
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Unable to delete expense');
+    }
+
+    setExpenses(expenses.filter(expense => expense.id !== id));
+  } catch (error) {
+    alert(error.message);
+  }
+};
   // Calculate total
   const totalSpent = expenses.reduce(
     (total, expense) => total + expense.amount, 0
