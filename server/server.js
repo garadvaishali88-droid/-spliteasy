@@ -4,7 +4,7 @@ dns.setServers(["8.8.8.8"]);
 
 const express = require("express");
 const mongoose = require("mongoose");
-const Person = require("./models/person");
+const Person = require("./models/Person");
 const Expense = require("./models/Expense");
 const cors = require("cors");
 require("dotenv").config();
