@@ -14,8 +14,8 @@ function App() {
   useEffect(() => {
   const loadData = async () => {
     try {
-      const peopleResponse = await fetch('http://localhost:5000/api/people');
-      const expensesResponse = await fetch('http://localhost:5000/api/expenses');
+      const peopleResponse = await fetch('https://spliteasy-backend-api.onrender.com/api/people');
+      const expensesResponse = await fetch('https://spliteasy-backend-api.onrender.com/api/expenses');
 
       const peopleData = await peopleResponse.json();
       const expensesData = await expensesResponse.json();
@@ -60,7 +60,7 @@ function App() {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/people', {
+    const response = await fetch('https://spliteasy-backend-api.onrender.com/api/people', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -94,7 +94,7 @@ function App() {
   }
 
   try {
-    const peopleResponse = await fetch('http://localhost:5000/api/people');
+    const peopleResponse = await fetch('https://spliteasy-backend-api.onrender.com/api/people');
     const people = await peopleResponse.json();
 
     const person = people.find(p => p.name === name);
@@ -103,7 +103,7 @@ function App() {
       throw new Error('Friend not found!');
     }
 
-    const response = await fetch(`http://localhost:5000/api/people/${person._id}`, {
+    const response = await fetch(`https://spliteasy-backend-api.onrender.com/api/people/${person._id}`, {
       method: 'DELETE'
     });
 
@@ -135,7 +135,7 @@ function App() {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/expenses', {
+    const response = await fetch('https://spliteasy-backend-api.onrender.com/api/expenses', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -168,7 +168,7 @@ function App() {
   // Delete Expense
  const deleteExpense = async (id) => {
   try {
-    const response = await fetch(`http://localhost:5000/api/expenses/${id}`, {
+    const response = await fetch(`https://spliteasy-backend-api.onrender.com/api/expenses/${id}`, {
       method: 'DELETE'
     });
 
