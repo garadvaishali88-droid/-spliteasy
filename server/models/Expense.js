@@ -15,6 +15,10 @@ const expenseSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  group: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Group"
+},
   date: {
     type: Date,
     default: Date.now

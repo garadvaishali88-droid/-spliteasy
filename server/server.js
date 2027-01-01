@@ -6,6 +6,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const Person = require("./models/Person");
 const Expense = require("./models/Expense");
+const authRoutes = require("./routes/auth");
+const groupRoutes = require("./routes/groups");
 const cors = require("cors");
 require("dotenv").config();
 
@@ -15,6 +17,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use("/api/auth", authRoutes);
+app.use("/api/groups", groupRoutes);
 // Test Route
 app.get("/", (req, res) => {
   res.send("SplitEasy Backend is Running!");
